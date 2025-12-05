@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GDSseller – Digital Store</title>
+    <style>
+        body { font-family: Arial; background: #121212; color: white; }
+        h1 { text-align:center; margin-top:30px; }
+        .product {
+            border:1px solid #444; padding:20px; margin:15px auto;
+            width:80%; background:#1e1e1e; border-radius:10px;
+        }
+        button {
+            background:#00bfff; color:white; border:none;
+            padding:10px 20px; border-radius:5px; cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+<h1>Welcome to GDSseller</h1>
+
+<div id="products"></div>
+
+<script>
+const products = JSON.parse(localStorage.getItem("products") || "[]");
+
+function render(){
+    document.getElementById("products").innerHTML =
+      products.length === 0
+      ? "<p style='text-align:center;'>No products added</p>"
+      : products.map(p => `
+            <div class="product">
+                <h2>${p.title}</h2>
+                <p>${p.desc}</p>
+                <p><b>Price:</b> ₹${p.price}</p>
+            </div>
+        `).join("");
+}
+
+render();
+</script>
+
+</body>
+</html>

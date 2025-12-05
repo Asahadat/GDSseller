@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>GDSseller Admin</title>
+    <style>
+        body { background:#111; color:white; font-family:Arial; }
+        input, textarea {
+            width:90%; padding:10px; margin:10px; border-radius:5px;
+            background:#222; color:white; border:1px solid #444;
+        }
+        button {
+            background:#00ff88; color:black; padding:12px 20px;
+            border:none; border-radius:5px; cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Add Product – GDSseller</h1>
+
+<input id="title" placeholder="Product Title">
+<textarea id="desc" placeholder="Description"></textarea>
+<input id="price" placeholder="Price (INR)" type="number">
+
+<button onclick="add()">Add Product</button>
+
+<script>
+function add(){
+    let p = {
+        title: document.getElementById("title").value,
+        desc: document.getElementById("desc").value,
+        price: document.getElementById("price").value
+    };
+
+    const products = JSON.parse(localStorage.getItem("products") || "[]");
+    products.push(p);
+    localStorage.setItem("products", JSON.stringify(products));
+
+    alert("Product added!");
+}
+</script>
+
+</body>
+</html>
